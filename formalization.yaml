@@ -1,0 +1,318 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Sub-7/48 Asymptotic, Explicit All-n, and Corank-Gap Reset-Threshold Bounds for Synchronizing Automata"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving seven headline theorems on reset
+    thresholds and corank-length gaps of complete synchronizing deterministic finite automata
+    (DFAs) over arbitrary alphabets: (1) an all-n quadratic-remainder bound
+    rt(A) <= (7/48 - 121/10^15) n^3 + quadConst * n^2 for all synchronizing DFAs on n >= 1 states
+    (exists_quad_resetThreshold_le_sub_121_ten_pow_fifteen); (2) a pure asymptotic cubic bound
+    rt(A) <= (7/48 - 1/10^13) n^3 for all synchronizing DFAs with n >= thresholdStates
+    (exists_threshold_resetThreshold_le_sub_ten_pow_thirteen); (3) an explicit all-n bound
+    rt(A) <= (41/250) n^3 + 41 n^2 for every strongly connected synchronizing DFA on n >= 1 states
+    (Automaton.stronglyConnected_resetThreshold_le_fortyOne_twoFifty); (4) an explicit all-n bound
+    rt(A) <= (41/250) n^3 + 42 n^2 for every synchronizing DFA on n >= 1 states
+    (Automaton.resetThreshold_le_fortyOne_twoFifty); (5) a source-defect exact-transversal
+    corank-gap bound delta(r) <= lambda(r) + (r - sourceDefect A) + 1 for all 1 <= r <= n - 2
+    (Automaton.corankGap_le_minCorankLength_add_sub_sourceDefect); (6) exact tightness and
+    arbitrarily large separation d on the infinite binary synchronizing family
+    sourceExtendedCernyFour d for every d >= 1 (exists_automaton_strict_sourceDefect_improvement);
+    and (7) a fiber-multiplicity cheap-gap theorem delta(r) <= lambda(tau) + (n - |singletonFibers v|)
+    whenever |singletonFibers v| >= 2 and n - |singletonFibers v| < delta(tau)
+    (Automaton.corankGap_le_minCorankLength_add_nonSingletonDefect). Mathematically, the cubic
+    arguments build on Pin-Frankl (1982/1983), Szykula (2018), Shitov (2019), Hong's unrefereed
+    Hexagon preprints (2611.00172v1, 2611.00506v1), and Borisov's unrefereed Hexagon preprint and
+    Lean 4 formalization (2611.00932v1, doi:10.5281/zenodo.24463928), while all Lean 4.35.0 proofs
+    in this repository are written from scratch over Mathlib. Scope boundaries: quadConst and
+    thresholdStates in Theorems (1)-(2) are existential in Challenge.lean and witnessed in the
+    proof by explicit constants that are astronomically large (>= 2^(10^31)), whereas practical
+    finite state counts are addressed separately by the all-n explicit bound (41/250) n^3 + 42 n^2;
+    Cerny's quadratic conjecture (n - 1)^2 and any subcubic o(n^3) bound remain open and outside
+    scope. All seven theorems in Solution.lean are verified in Lean 4.35.0 with zero sorry outside
+    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - cs.FL
+    - math.CO
+  msc2020:
+    - "68Q45"
+    - "05C20"
+    - "68R10"
+sources:
+  - title: >-
+      Sub-7/48 Asymptotic, Explicit All-n Small-Remainder, and Structural Corank-Gap Bounds for
+      Synchronizing Automata
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 formalization establishing: (1) a concrete (7/48 - 121/10^15) n^3 +
+      O(n^2) bound for all synchronizing DFAs and (7/48 - 1/10^13) n^3 for all sufficiently large n
+      (lowering linearScale to Q = 5 * 10^11, tightening the linear Bernstein payment slope to
+      (31/500) c, extending Branch B's near-bijective preimage-lift band to c_0 < 61/250 = 0.244,
+      and certifying a 23-step, 118-sub-bin adaptive dyadic strip schedule); (2) an unconditional
+      all-n bound (41/250) n^3 + 42 n^2 (41 n^2 in the strongly connected case) via Pin-Frankl on
+      n <= 15,375 and a 103-leaf crossover/strip decision tree on n >= 15,376; and (3) the
+      source-defect exact-transversal bound delta(r) <= lambda(r) + (r - d_1(A)) + 1 with its
+      infinite tight separation family sourceExtendedCernyFour d, together with the
+      fiber-multiplicity cheap-gap theorem delta(r) <= lambda(tau) + (n - |singletonFibers v|).
+      Builds mathematically on the cited works of Pin-Frankl, Szykula, Shitov, Hong, and Borisov;
+      only our seven new headline theorems are selected in comparator.json.
+  - title: "Poznámka k homogénnym experimentom s konečnými automatmi"
+    type: paper
+    location: "Matematicko-fyzikálny časopis Slovenskej akadémie vied 14(3) (1964), 208-216"
+    authors:
+      - Ján Černý
+    relationship: background
+    note: >-
+      Introduces the extremal n-state synchronizing automata C_n with reset threshold (n - 1)^2
+      and motivates the Cerny conjecture rt(A) <= (n - 1)^2.
+  - title: "An Extremal Problem for two Families of Sets"
+    type: paper
+    id: "doi:10.1016/s0195-6698(82)80025-5"
+    location: "European Journal of Combinatorics 3(2) (1982), 125-127"
+    authors:
+      - Peter Frankl
+    relationship: background
+    note: >-
+      Establishes the skew set-pair combinatorial bound underlying the Pin-Frankl corank-gap
+      inequality delta(r) <= choose(r + 2, 2); proved independently from first principles over Q
+      as an internal lemma in PinFranklAndAvoiding.lean (not selected in comparator.json).
+  - title: "On two Combinatorial Problems Arising from Automata Theory"
+    type: paper
+    id: "doi:10.1016/s0304-0208(08)73432-7"
+    location: "North-Holland Mathematics Studies 75 (1983), 535-548"
+    authors:
+      - Jean-Éric Pin
+    relationship: background
+    note: >-
+      Connects Frankl's extremal theorem to synchronizing automata to establish the classical cubic
+      reset-threshold bound rt(A) <= (n^3 - n) / 6; used internally for small n <= 15,375 and
+      unmodified tail intervals.
+  - title: "Experiments with Synchronizing Automata"
+    type: paper
+    id: "doi:10.48550/arXiv.1607.04025"
+    location: "arXiv:1607.04025 (2016)"
+    authors:
+      - Andrzej Kisielewicz
+      - Jakub Kowalski
+      - Marek Szykuła
+    relationship: background
+    note: >-
+      Exhaustive computational verification of Cerny's conjecture for small binary automata
+      (context for the open quadratic conjecture).
+  - title: "Improving the upper bound on the length of the shortest reset words"
+    type: paper
+    id: "doi:10.48550/arXiv.1702.05455"
+    location: "STACS 2018 / arXiv:1702.05455"
+    authors:
+      - Marek Szykuła
+    relationship: background
+    note: >-
+      Introduces the avoiding-word technique and breaks the Pin-Frankl 1/6 cubic coefficient to
+      114/685 * n^3 + O(n^2) (approx 0.1664 n^3; 85059/511104 in the refined analysis); our
+      avoiding-word lemma in PinFranklAndAvoiding.lean formalizes this mechanism as an internal
+      tool.
+  - title: "An improvement to a recent upper bound for synchronizing words of finite automata"
+    type: paper
+    id: "doi:10.48550/arXiv.1901.06542"
+    location: "Journal of Automata, Languages and Combinatorics 24(2-4) (2019), 367-373 / arXiv:1901.06542"
+    authors:
+      - Yaroslav Shitov
+    relationship: background
+    note: >-
+      Improves the cubic upper bound to (8257/49923) n^3 + o(n^3) (approx 0.165395 n^3) via the
+      cheap-gap bound delta(r) <= lambda(tau) + 2 r; our fiber-multiplicity cheap-gap theorem
+      refines 2 r to n - |singletonFibers v| and removes the 2 r + 2 <= n restriction whenever
+      |singletonFibers v| >= 2, and our all-n explicit bound (41/250) n^3 + 42 n^2 is strictly
+      below (8257/49923) n^3 for all n >= 30,114.
+  - title: "Degree Transport and a Smaller Cubic Coefficient for Reset Thresholds"
+    type: preprint
+    id: "https://hexagonmath.org/works/2611.00172v1"
+    location: "Hexagon preprint 2611.00172v1 (2026-11-07, unrefereed; no-human-author-claimed)"
+    contributors:
+      - name: Sungbin Hong
+        role: "Hexagon sponsor / listed contributor"
+    relationship: background
+    note: >-
+      Unrefereed Hexagon preprint introducing merge-graph degree transport to obtain
+      (8242/49923) n^3 + O(n^2) (approx 0.165094 n^3); our all-n explicit bound
+      (41/250) n^3 + 42 n^2 is strictly below (8242/49923) n^3 for all n >= 38,383.
+  - title: "A uniform 7/48 cubic upper bound for reset thresholds"
+    type: preprint
+    id: "https://hexagonmath.org/works/2611.00506v1"
+    location: "Hexagon preprint 2611.00506v1 (2026-11-16, unrefereed; no-human-author-claimed)"
+    contributors:
+      - name: Sungbin Hong
+        role: "Hexagon sponsor / listed contributor"
+    relationship: background
+    note: >-
+      Unrefereed Hexagon preprint combining merge-graph degree transport with arithmetic-progression
+      plateau telescoping to obtain (7/48) n^3 + o(n^3) (approx 0.145833 n^3); our internal
+      merge-graph transport and AP plateau lemmas follow this mathematical idea.
+  - title: "Breaking the 7/48 n^3 Barrier for Synchronizing Automata"
+    type: preprint
+    id: "https://hexagonmath.org/works/2611.00932v1"
+    location: "Hexagon preprint 2611.00932v1 (2026-11-23, unrefereed; no-human-author-claimed)"
+    contributors:
+      - name: Anton Borisov
+        role: "Hexagon sponsor / listed contributor"
+    relationship: background
+    note: >-
+      Unrefereed Hexagon preprint introducing the singularity-free whole-block compression cap,
+      rational Bernstein payment polynomials, common-neighbor preimage lifting, and the global
+      exact-transversal bound delta(r) <= lambda(r) + r + 1 to obtain: (1) an existential sub-7/48
+      asymptotic bound (7/48 - delta) n^3, (2) the explicit all-n bound
+      (24646/149769) n^3 + 50 n^2, and (3) delta(r) <= lambda(r) + r + 1. Our work builds
+      mathematically on these tools to prove a concrete (7/48 - 1/10^13) n^3 asymptotic bound,
+      strictly dominate (24646/149769) n^3 + 50 n^2 by (41/250) n^3 + 42 n^2 for every n >= 1, and
+      sharpen delta(r) <= lambda(r) + r + 1 by subtracting sourceDefect A with exact equality on
+      sourceExtendedCernyFour d.
+  - title: "cerny-lean: Machine-Verified Bounds on Reset Thresholds of Synchronizing Automata"
+    type: software
+    id: "doi:10.5281/zenodo.24463928"
+    location: "Zenodo archive / GitHub antonborisov571/cerny-lean v1.0.0 (2026-11)"
+    authors:
+      - Anton Borisov
+    relationship: background
+    note: >-
+      Lean 4.36.0 formalization accompanying hexagon:2611.00932v1. Its Cerny.exists_strictly_below_seven_forty_eight
+      proves an existential delta > 0 witnessed internally at 1 / (4000 * 50 * 10^14 * 2^(10^8)),
+      its Cerny.sub_shitov_bound proves (24646/149769) n^3 + 50 n^2 for all n >= 1, and its
+      Cerny.corankGap_le_minCorankLen_add_succ proves delta(r) <= lambda(r) + r + 1.
+related_formalizations:
+  - id: "doi:10.5281/zenodo.24463928"
+    relationship: other
+    note: >-
+      Lean 4.36.0 formalization (antonborisov571/cerny-lean v1.0.0) of hexagon:2611.00932v1 and
+      companion papers. Our Lean 4.35.0 codebase is written independently from scratch over Mathlib
+      while building mathematically on the block-compression cap, rational payment, and preimage-lift
+      ideas from hexagon:2611.00932v1 to achieve the concrete 1/10^13 sub-7/48 margin, the all-n
+      (41/250) n^3 + 42 n^2 bound, and the source-defect and fiber-multiplicity corank-gap
+      strengthenings.
+  - id: "PALOMAR-2026-12-06-000045"
+    relationship: independent
+    note: >-
+      Palomar Registry entry (mathdiscoveries/cerny-synchronizing-automata) formalizing a cubic
+      bound floor((8257/49923) n^3 + (1/5) n^2) conditional on Frankl (1982) as an axiom together
+      with exact small-state reset-threshold bounds; our formalization proves Pin-Frankl from first
+      principles with standard Lean axioms only and establishes stronger cubic and corank-gap bounds.
+  - id: "PALOMAR-2026-11-29-000015"
+    relationship: other
+    note: >-
+      Palomar Registry entry formalizing the Cerny conjecture for quasi-Eulerian automata of degree
+      one; complementary restricted-class quadratic result.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all seven headline theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero sorries outside Challenge.lean. Out of scope: making the asymptotic
+    thresholdStates in Theorem (2) small enough for moderate n (addressed separately by the all-n
+    explicit bound in Theorems (3)-(4)), Cerny's quadratic conjecture rt(A) <= (n - 1)^2, and any
+    general subcubic o(n^3) upper bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical parameter optimization (rational payment polynomials, adaptive
+        23-step/118-sub-bin and 103-leaf schedules, and source-defect/fiber-multiplicity corank-gap
+        proofs) and the complete Lean 4.35.0 formalization over Mathlib (per-commit model
+        identifiers were not logged in the original workspace metadata); and (2) an Antigravity
+        agent session on 2026-12-10 carrying out the standalone Palomar Comparator packaging,
+        refactoring shared definitions into proof-tactic-free ChallengeDefs.lean / Challenge.lean
+        with zero _private constants, verifying every external citation and benchmark against live
+        primary sources (Crossref, DataCite, Hexagon, Zenodo, GitHub, and Palomar Registry), and
+        running deterministic hygiene audits, remote Lean/Comparator checks, and GitHub Actions
+        Palomar mechanical preflight.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all seven theorem declarations in Solution.lean match Challenge.lean
+    using only the permitted standard axioms. Literature attribution and external benchmark
+    comparisons are checked against primary records but are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Four modeling and scope details deserve explicit disclosure:
+    (1) Totalized invariants via Nat.sInf: resetThreshold, minCorankLength, and corankGap are
+    defined on arbitrary finite automata via Nat.sInf so that Challenge.lean definitions contain
+    zero proof terms and zero _private constants. On non-synchronizing automata Nat.sInf of the
+    empty set returns 0; every theorem restricts to synchronizing DFAs (A.IsSynchronizing) on
+    nonempty finite state types ([Fintype Q] [Nonempty Q]), where the sets are nonempty and
+    attained by minimal-length words.
+    (2) Existential vs. astronomically large explicit constants in Theorems (1)-(2):
+    exists_quad_resetThreshold_le_sub_121_ten_pow_fifteen and
+    exists_threshold_resetThreshold_le_sub_ten_pow_thirteen state existential constants quadConst
+    and thresholdStates in Challenge.lean. Internally, BelowSevenFortyEight.lean witnesses them
+    explicitly as stronglyConnectedQuadConst + 1 and 10^15 * (stronglyConnectedQuadConst + 1),
+    which are astronomically large (>= 2^(10^31) due to Branch A's dyadic calm-step pigeonhole
+    selection). Concrete finite-n bounds are provided separately by Theorems (3)-(4), which hold
+    for every n >= 1 with small explicit quadratic constants (41 and 42).
+    (3) Arbitrary alphabet type alpha: Automaton Q alpha places no finiteness assumption on alpha
+    (so every theorem holds for arbitrary input alphabets, finite or infinite, including binary
+    alphabets as in sourceExtendedCernyFour d).
+    (4) Scope of benchmark comparisons: all quantitative comparisons in README.md and this file are
+    restricted strictly to the explicitly cited benchmarks (Pin-Frankl 1982/1983, Szykula 2018,
+    Shitov 2019, Hong hexagon:2611.00172v1 and 2611.00506v1, Borisov hexagon:2611.00932v1 and
+    doi:10.5281/zenodo.24463928, and PALOMAR-2026-12-06-000045). No claim is made about unindexed
+    or uncited works outside these references.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Live primary-source verification of all cited DOIs, Hexagon preprints, Zenodo/GitHub records (antonborisov571/cerny-lean v1.0.0), and Palomar Registry entries on 2026-12-10 (not kernel-verified)"
+    - "Deterministic standalone Palomar repository hygiene audit and Challenge/ChallengeDefs parity check"
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, Palomar Comparator check (direct and renamed-module), and GitHub Actions PalomarSubmission full mechanical preflight"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. The cited Hexagon preprints (2611.00172v1,
+    2611.00506v1, 2611.00932v1) are unrefereed preprints listed with no human author claimed and
+    attributed via their listed Hexagon sponsors/contributors and accompanying Zenodo archive.
+alignment:
+  namespace: CernyCubicResetBound
+  statements:
+    - source: "General sub-7/48 cubic bound with quadratic remainder: exists quadConst such that every synchronizing DFA on n >= 1 states satisfies rt(A) <= (7/48 - 121/10^15) n^3 + quadConst * n^2"
+      lean: "CernyCubicResetBound.exists_quad_resetThreshold_le_sub_121_ten_pow_fifteen"
+      module: Challenge
+      status: proved
+      note: "Witnessed internally by stronglyConnectedQuadConst + 1 (explicit but astronomically large)."
+    - source: "Asymptotic sub-7/48 cubic bound with concrete 1/10^13 saving: exists thresholdStates such that every synchronizing DFA with n >= thresholdStates satisfies rt(A) <= (7/48 - 1/10^13) n^3"
+      lean: "CernyCubicResetBound.exists_threshold_resetThreshold_le_sub_ten_pow_thirteen"
+      module: Challenge
+      status: proved
+      note: "Witnessed internally by asymptoticStateThreshold = 10^15 * (stronglyConnectedQuadConst + 1)."
+    - source: "Explicit all-n small-remainder bound (strongly connected case): every strongly connected synchronizing DFA on n >= 1 states satisfies rt(A) <= (41/250) n^3 + 41 n^2"
+      lean: "CernyCubicResetBound.Automaton.stronglyConnected_resetThreshold_le_fortyOne_twoFifty"
+      module: Challenge
+      status: proved
+    - source: "Explicit all-n small-remainder bound (general case): every synchronizing DFA on n >= 1 states satisfies rt(A) <= (41/250) n^3 + 42 n^2"
+      lean: "CernyCubicResetBound.Automaton.resetThreshold_le_fortyOne_twoFifty"
+      module: Challenge
+      status: proved
+      note: "Strictly below Borisov's (24646/149769) n^3 + 50 n^2 for every n >= 1, Pin-Frankl (n^3 - n)/6 for n >= 15,751, Shitov's (8257/49923) n^3 for n >= 30,114, and Hong's (8242/49923) n^3 for n >= 38,383."
+    - source: "Source-defect exact-transversal corank-gap bound: delta(r) <= lambda(r) + (r - sourceDefect A) + 1 for every synchronizing DFA and 1 <= r <= n - 2"
+      lean: "CernyCubicResetBound.Automaton.corankGap_le_minCorankLength_add_sub_sourceDefect"
+      module: Challenge
+      status: proved
+      note: "Sharpens Borisov's delta(r) <= lambda(r) + r + 1 by subtracting the in-degree-zero source count d_1(A)."
+    - source: "Exact tightness and arbitrarily large separation d >= 1 on the (d + 4)-state binary synchronizing family sourceExtendedCernyFour d"
+      lean: "CernyCubicResetBound.exists_automaton_strict_sourceDefect_improvement"
+      module: Challenge
+      status: proved
+      note: "Attains delta(d + 1) = 3 = lambda(d + 1) + ((d + 1) - d) + 1 while improving lambda(r) + r + 1 = 3 + d by d; also witnesses non-vacuity at every state count d + 4."
+    - source: "Fiber-multiplicity cheap-gap theorem: delta(r) <= lambda(tau) + (n - |singletonFibers targetWord|) whenever |singletonFibers targetWord| >= 2 and n - |singletonFibers targetWord| < delta(tau)"
+      lean: "CernyCubicResetBound.Automaton.corankGap_le_minCorankLength_add_nonSingletonDefect"
+      module: Challenge
+      status: proved
+      note: "Refines Shitov's delta(r) <= lambda(tau) + 2 r to the exact non-singleton fiber state count and removes the 2 r + 2 <= n restriction when targetWord has concentrated fibers."
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."

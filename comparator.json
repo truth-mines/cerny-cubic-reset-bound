@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CernyCubicResetBound.exists_quad_resetThreshold_le_sub_121_ten_pow_fifteen",
+    "CernyCubicResetBound.exists_threshold_resetThreshold_le_sub_ten_pow_thirteen",
+    "CernyCubicResetBound.Automaton.stronglyConnected_resetThreshold_le_fortyOne_twoFifty",
+    "CernyCubicResetBound.Automaton.resetThreshold_le_fortyOne_twoFifty",
+    "CernyCubicResetBound.Automaton.corankGap_le_minCorankLength_add_sub_sourceDefect",
+    "CernyCubicResetBound.exists_automaton_strict_sourceDefect_improvement",
+    "CernyCubicResetBound.Automaton.corankGap_le_minCorankLength_add_nonSingletonDefect"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

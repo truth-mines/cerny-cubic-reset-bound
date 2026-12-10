@@ -1,0 +1,54 @@
+{
+  "title": "Sub-7/48 Asymptotic, Explicit All-n, and Corank-Gap Reset-Threshold Bounds for Synchronizing Automata (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving seven headline theorems on reset thresholds and corank gaps of complete synchronizing deterministic finite automata over arbitrary alphabets: (1) rt(A) <= (7/48 - 121/10^15) n^3 + O(n^2) for all synchronizing DFAs and rt(A) <= (7/48 - 1/10^13) n^3 for all sufficiently large n; (2) the unconditional all-n explicit bound rt(A) <= (41/250) n^3 + 42 n^2 (41 n^2 for strongly connected DFAs) for every n >= 1, strictly improving Borisov's (24646/149769) n^3 + 50 n^2 for all n >= 1; (3) the source-defect exact-transversal corank-gap bound delta(r) <= lambda(r) + (r - d_1(A)) + 1 together with an infinite binary synchronizing family attaining exact equality with arbitrarily large separation d >= 1 over lambda(r) + r + 1; and (4) the fiber-multiplicity cheap-gap theorem delta(r) <= lambda(tau) + (n - |singletonFibers v|). Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Cerny conjecture",
+    "synchronizing automata",
+    "reset threshold",
+    "corank gap",
+    "finite automata",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1016/s0195-6698(82)80025-5",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/s0304-0208(08)73432-7",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1607.04025",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1702.05455",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.1901.06542",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24463928",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}
