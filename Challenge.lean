@@ -28,17 +28,20 @@ gaps of complete synchronizing deterministic finite automata (DFAs) over arbitra
    satisfies `rt(A) ≤ (41 / 250) n^3 + 42 n^2`.
 5. **Source-defect exact-transversal corank-gap bound**
    (`Automaton.corankGap_le_minCorankLength_add_sub_sourceDefect`): for every synchronizing DFA on
-   `n` states and every `1 ≤ r` with `r + 1 < n`, `δ(r) ≤ λ(r) + (r - d₁(A)) + 1`, where
+   `n` states and every `1 ≤ r` with `r + 1 < n`, `δ(r) ≤ λ(r) + max(r - d₁(A), 0) + 1` (written
+   in Lean via natural-number subtraction `r - A.sourceDefect` truncated at `0`), where
    `d₁(A) = n - |U₁(A)|` counts in-degree-zero source states.
 6. **Exact tightness and arbitrarily large separation for the source-defect bound**
    (`exists_automaton_strict_sourceDefect_improvement`): for every `d ≥ 1`, the `(d + 4)`-state
-   binary synchronizing DFA `sourceExtendedCernyFour d` has `d₁(A) = d`, `λ(d + 1) = 1`, and
-   `δ(d + 1) = 3 = λ(d + 1) + ((d + 1) - d) + 1`, strictly improving `λ(r) + r + 1 = 3 + d` by `d`
-   (and simultaneously witnessing non-vacuity of the DFA definitions at every state count `d + 4`).
+   binary synchronizing DFA `sourceExtendedCernyFour d` has `d₁(A) = d`, `λ(d + 1) = 1`, and at
+   `r = d + 1 > d` attains exact equality `δ(r) = 3 = λ(r) + max(r - d₁(A), 0) + 1`, strictly
+   improving `λ(r) + r + 1 = 3 + d` by `d` (and simultaneously witnessing non-vacuity of the DFA
+   definitions at every state count `d + 4`).
 7. **Fiber-multiplicity cheap-gap theorem**
-   (`Automaton.corankGap_le_minCorankLength_add_nonSingletonDefect`): for any length-`λ(r)`
-   corank-`r` word `v` with `|singletonFibers(v)| ≥ 2` and `n - |singletonFibers(v)| < δ(τ)`,
-   `δ(r) ≤ λ(τ) + (n - |singletonFibers(v)|)`.
+   (`Automaton.corankGap_le_minCorankLength_add_nonSingletonDefect`): for every synchronizing DFA
+   on `n` states, every target corank `1 ≤ r` with `r + 1 < n`, every `τ` with `τ + 1 < n`, and
+   any length-`λ(r)` word `v` of corank at least `r` satisfying `|singletonFibers(v)| ≥ 2` and
+   `k = n - |singletonFibers(v)| < δ(τ)`, `δ(r) ≤ λ(τ) + k`.
 
 ## Scope and definition notes
 
@@ -46,6 +49,9 @@ gaps of complete synchronizing deterministic finite automata (DFAs) over arbitra
   finite automata; every theorem restricts to genuine synchronizing DFAs (`A.IsSynchronizing`) on
   nonempty finite state sets (`[Fintype Q] [Nonempty Q]`), where the infimum sets are nonempty and
   attained by minimal-length words.
+- Natural-number subtraction (`-` on `ℕ`) is truncated at `0`; in particular, the term
+  `r - A.sourceDefect` in Theorem 5 denotes `max(r - d₁(A), 0)` (when `r < d₁(A)`, it evaluates to
+  `0`, giving `δ(r) ≤ λ(r) + 1`).
 - In Theorems 1 and 2, `quadConst` and `thresholdStates` are existential in the challenge statement;
   the proof constructs explicit witnesses via a dyadic calm-step pigeonhole selection, whose values
   are astronomically large (`≥ 2^(10^31)`). Practical finite state counts are addressed separately
@@ -182,7 +188,8 @@ theorem resetThreshold_le_fortyOne_twoFifty {Q α : Type*}
   sorry
 
 /-- **Source-defect exact-transversal corank-gap bound**: for every synchronizing DFA `A` on `n`
-states and every `1 ≤ r` with `r + 1 < n`, `δ(r) ≤ λ(r) + (r - sourceDefect A) + 1`. -/
+states and every `1 ≤ r` with `r + 1 < n`, `δ(r) ≤ λ(r) + max(r - sourceDefect A, 0) + 1`, where
+`r - A.sourceDefect` uses natural-number subtraction truncated at `0`. -/
 theorem corankGap_le_minCorankLength_add_sub_sourceDefect {Q α : Type*}
     [Fintype Q] [DecidableEq Q] [Nonempty Q]
     (A : Automaton Q α) (hSync : A.IsSynchronizing)
@@ -190,10 +197,11 @@ theorem corankGap_le_minCorankLength_add_sub_sourceDefect {Q α : Type*}
     A.corankGap r ≤ A.minCorankLength r + (r - A.sourceDefect) + 1 := by
   sorry
 
-/-- **Fiber-multiplicity cheap-gap theorem**: for any word `targetWord` of length `λ(r)` and
-corank at least `r` (`1 ≤ r`, `r + 1 < card Q`) with at least two singleton fibers and
-non-singleton fiber state count `k = card Q - card (singletonFibers A targetWord) < δ(tau)`
-(`tau + 1 < card Q`), `δ(r) ≤ λ(tau) + k`. -/
+/-- **Fiber-multiplicity cheap-gap theorem**: for every synchronizing DFA `A` on `n = card Q`
+states, every target corank `1 ≤ r` with `r + 1 < n`, every `tau` with `tau + 1 < n`, and any word
+`targetWord` of length `λ(r)` and corank at least `r` with at least two singleton fibers and
+non-singleton fiber state count `k = n - card (singletonFibers A targetWord) < δ(tau)`,
+`δ(r) ≤ λ(tau) + k`. -/
 theorem corankGap_le_minCorankLength_add_nonSingletonDefect {Q α : Type*}
     [Fintype Q] [DecidableEq Q] [Nonempty Q]
     (A : Automaton Q α) (hSync : A.IsSynchronizing)
@@ -212,9 +220,9 @@ end Automaton
 
 /-- **Tightness and arbitrarily large strict separation for the source-defect bound**: for every
 `d ≥ 1`, the `(d + 4)`-state synchronizing binary automaton `sourceExtendedCernyFour d` has
-`sourceDefect = d` and at corank `r = d + 1` satisfies
-`δ(r) = 3 = λ(r) + (r - sourceDefect) + 1`, attaining equality while strictly improving
-`λ(r) + r + 1 = 3 + d` by `d`. -/
+`sourceDefect = d` and at corank `r = d + 1 > d` satisfies
+`δ(r) = 3 = λ(r) + max(r - sourceDefect, 0) + 1` (with `r - d = 1` in `ℕ`), attaining equality
+while strictly improving `λ(r) + r + 1 = 3 + d` by `d`. -/
 theorem exists_automaton_strict_sourceDefect_improvement (d : ℕ) (hdPos : 1 ≤ d) :
     let A := sourceExtendedCernyFour d
     let r := d + 1

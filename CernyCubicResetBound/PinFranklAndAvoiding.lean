@@ -22,20 +22,23 @@ This module establishes foundational and sharpened corank-gap inequalities for s
    univariate Vandermonde polynomial forms over `ℚ`, together with exact binomial telescoping
    `6 * ∑_{r ∈ [a, b)} (r + 2).choose 2 = b (b + 1) (b + 2) - a (a + 1) (a + 2)` and the
    classical cubic bound `6 * rt(A) ≤ n^3 - n`.
-2. **Source-defect exact-transversal corank-gap theorem**: sharpening Borisov's global
-   exact-transversal bound `δ(r) ≤ λ(r) + r + 1` (Borisov, November 2026, `hexagon:2611.00932v1`
-   Result (3), `doi:10.5281/zenodo.24463928`) by the global one-step source defect
+2. **Source-defect exact-transversal corank-gap theorem**: adapting and strengthening the global
+   exact-transversal bound `δ(r) ≤ λ(r) + r + 1` of Hexagon preprint `2611.00932v1` (Result (3),
+   accompanied by `doi:10.5281/zenodo.24463928`) via the global one-step source defect
    `d₁(A) = card Q - card (oneStepImage A)`, we prove
-   `δ(r) ≤ λ(r) + (r - d₁(A)) + 1` unconditionally for every `1 ≤ r ≤ n - 2`, together with an
-   infinite family of source-extended binary synchronizing automata attaining exact equality
-   `δ(d + 1) = 3 = λ(d + 1) + ((d + 1) - d) + 1` for every `d ≥ 1` (strictly improving Borisov's
-   `3 + d` by `d`).
-3. **Szykuła avoiding-word lemma and fiber-multiplicity cheap-gap theorem**: refining Shitov's
-   cheap-gap upgrade `δ(r) ≤ λ(τ) + 2 r` (Shitov 2019, `arXiv:1901.06542`; Szykuła 2018) to the
-   exact non-singleton fiber state count `k(v) = n - card (singletonFibers A v) ≤ 2 r` of any
-   length-`λ(r)` corank-`r` word `v`, proving `δ(r) ≤ λ(τ) + k(v)` whenever
-   `2 ≤ card (singletonFibers A v)` and `k(v) < δ(τ)` (removing the `2 r + 2 ≤ n` half-rank
-   restriction whenever `v` has concentrated fibers).
+   `δ(r) ≤ λ(r) + max(r - d₁(A), 0) + 1` (written in Lean via natural-number subtraction
+   `r - A.sourceDefect` truncated at `0`) unconditionally for every `1 ≤ r` with `r + 1 < n`,
+   together with an explicit infinite family of source-extended binary synchronizing automata
+   attaining exact equality at `r = d + 1 > d`, `δ(r) = 3 = λ(r) + max(r - d₁(A), 0) + 1` for
+   every `d ≥ 1` (strictly improving `λ(r) + r + 1 = 3 + d` by `d`).
+3. **Szykuła avoiding-word lemma and fiber-multiplicity cheap-gap theorem**: adapting and extending
+   Shitov's cheap-gap bound `δ(r) ≤ λ(τ) + 2 r` (Shitov 2019, `arXiv:1901.06542`; Szykuła 2018),
+   for every synchronizing `n`-state DFA, every target corank `1 ≤ r` with `r + 1 < n`, every `τ`
+   with `τ + 1 < n`, and any length-`λ(r)` word `v` of corank at least `r` with non-singleton fiber
+   state count `k(v) = n - card (singletonFibers A v)` (which satisfies `k(v) ≤ 2 r` whenever `v`
+   has exact corank `r`), we prove `δ(r) ≤ λ(τ) + k(v)` whenever `2 ≤ card (singletonFibers A v)`
+   and `k(v) < δ(τ)` (removing Shitov's `2 r + 2 ≤ n` half-rank restriction whenever
+   `2 ≤ card (singletonFibers A v)`).
 -/
 
 @[expose] public section
@@ -769,8 +772,9 @@ lemma Automaton.image_subset_oneStepImage_of_ne_nil (A : Automaton Q α) (S : Fi
 
 /-- **Source-Defect Exact-Transversal Corank-Gap Theorem**: for every synchronizing DFA `A` on
 `n` states and every `1 ≤ r` with `r + 1 < n`,
-`δ(r) ≤ λ(r) + (r - sourceDefect A) + 1`, sharpening Borisov's `δ(r) ≤ λ(r) + r + 1`
-(`hexagon:2611.00932v1` Result (3)) by the global one-step source defect `sourceDefect A`. -/
+`δ(r) ≤ λ(r) + max(r - sourceDefect A, 0) + 1` (written in Lean with natural-number subtraction
+`r - A.sourceDefect` truncated at `0`), adapting and strengthening `δ(r) ≤ λ(r) + r + 1`
+(`hexagon:2611.00932v1` Result (3)) via the global one-step source defect `sourceDefect A`. -/
 theorem Automaton.corankGap_le_minCorankLength_add_sub_sourceDefect [Nonempty Q]
     (A : Automaton Q α) (hSync : A.IsSynchronizing)
     {r : ℕ} (hrPos : 1 ≤ r) (hrLt : r + 1 < Fintype.card Q) :
@@ -1212,12 +1216,14 @@ lemma Automaton.exists_avoiding_or_compressing_word (A : Automaton Q α)
     simp only [hElemNe, ↓reduceIte, indicatorVec, hElemInS] at hAtElem
     norm_num at hAtElem
 
-/-- **Fiber-multiplicity cheap-gap theorem**: let `targetWord` be any word of length `λ(r)` and
-corank at least `r` (`1 ≤ r`, `r + 1 < card Q`), and let
-`k = card Q - card (singletonFibers A targetWord) ≤ 2 * r` be its non-singleton fiber state count.
-Whenever `2 ≤ card (singletonFibers A targetWord)` (which removes Shitov's `2 * r + 2 ≤ card Q`
-half-rank restriction whenever `targetWord` has concentrated fibers) and `k < δ(tau)`
-(`tau + 1 < card Q`), we have `δ(r) ≤ λ(tau) + k`. -/
+/-- **Fiber-multiplicity cheap-gap theorem**: for every synchronizing DFA `A` on `n = card Q`
+states, every target corank `1 ≤ r` with `r + 1 < n`, every `tau` with `tau + 1 < n`, and any word
+`targetWord` of length `λ(r)` and corank at least `r`, let
+`k = n - card (singletonFibers A targetWord)` be its non-singleton fiber state count (at most
+`2 * r` whenever `targetWord` has exact corank `r`). Whenever
+`2 ≤ card (singletonFibers A targetWord)` (which removes Shitov's `2 * r + 2 ≤ n` half-rank
+restriction whenever `targetWord` has concentrated fibers) and `k < δ(tau)`, we have
+`δ(r) ≤ λ(tau) + k`. -/
 theorem Automaton.corankGap_le_minCorankLength_add_nonSingletonDefect [Nonempty Q]
     (A : Automaton Q α) (hSync : A.IsSynchronizing)
     {r tau : ℕ} (hrPos : 1 ≤ r) (hrLt : r + 1 < Fintype.card Q)
@@ -1517,9 +1523,9 @@ lemma sourceExtendedCernyFour_sourceDefect (d : ℕ) :
 
 /-- **Arbitrarily large strict separation and tightness of the source-defect bound**:
 for every target defect `d ≥ 1`, the `(d + 4)`-state synchronizing binary automaton
-`sourceExtendedCernyFour d` has `sourceDefect = d` and at corank `r = d + 1` satisfies
-`δ(r) = 3 = λ(r) + (r - sourceDefect) + 1`, attaining our source-defect bound with exact equality
-while strictly improving Borisov's `λ(r) + r + 1 = 3 + d` by `d`. -/
+`sourceExtendedCernyFour d` has `sourceDefect = d` and at corank `r = d + 1 > d` satisfies
+`δ(r) = 3 = λ(r) + max(r - sourceDefect, 0) + 1` (with `r - d = 1` in `ℕ`), attaining our
+source-defect bound with exact equality while strictly improving `λ(r) + r + 1 = 3 + d` by `d`. -/
 theorem exists_automaton_strict_sourceDefect_improvement (d : ℕ) (hdPos : 1 ≤ d) :
     let A := sourceExtendedCernyFour d
     let r := d + 1
