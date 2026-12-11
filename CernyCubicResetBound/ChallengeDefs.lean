@@ -83,10 +83,10 @@ def singletonFibers {Q α : Type*} [Fintype Q] [DecidableEq Q]
 end Automaton
 
 /-- Source-extended four-state Černý automaton on `Fin (d + 4)` over `Bool`:
-states `0, …, d - 1` are in-degree-zero source states feeding into state `d`, while the four states
-`{d, d + 1, d + 2, d + 3}` form the classical 4-state Černý automaton `𝒞₄` (`false` merges
-`0, …, d ↦ d + 1` and fixes `d + 1, d + 2, d + 3`; `true` cyclically shifts
-`d ↦ d + 1 ↦ d + 2 ↦ d + 3 ↦ d`). -/
+states `0, …, d - 1` are in-degree-zero source states sent to `d + 1` under both letters (`false`
+and `true`), while the four states `{d, d + 1, d + 2, d + 3}` form the classical 4-state Černý
+automaton `𝒞₄` (`false` merges `0, …, d ↦ d + 1` and fixes `d + 1, d + 2, d + 3`; `true` sends
+`0, …, d - 1 ↦ d + 1` and cyclically shifts `d ↦ d + 1 ↦ d + 2 ↦ d + 3 ↦ d`). -/
 def sourceExtendedCernyFour (d : ℕ) : Automaton (Fin (d + 4)) Bool where
   step q sym :=
     if sym then
